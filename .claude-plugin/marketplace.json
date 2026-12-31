@@ -1,0 +1,12 @@
+{
+  "name": "roz-muneem",
+  "description": "roz-muneem: day-file context keeping for agents",
+  "owner": { "name": "ibrarwtf", "url": "https://github.com/ibrarwtf" },
+  "plugins": [
+    {
+      "name": "roz-muneem",
+      "source": "./",
+      "description": "The roz command, session hooks and four skills: day-start, day-end, sync, weekly-review."
+    }
+  ]
+}

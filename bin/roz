@@ -1,0 +1,11 @@
+#!/bin/sh
+# roz launcher for the Claude Code plugin: runs the roz package next to this folder with the
+# first Python 3.11+ it finds, so nothing needs to be pip installed.
+here=$(cd "$(dirname "$0")/.." && pwd)
+for py in python3 python py; do
+  if command -v "$py" >/dev/null 2>&1 && "$py" -c 'import sys; sys.exit(sys.version_info < (3, 11))' 2>/dev/null; then
+    exec "$py" -c 'import sys; sys.path.insert(0, sys.argv.pop(1)); from roz.cli import main; sys.exit(main())' "$here" "$@"
+  fi
+done
+echo "roz: needs Python 3.11 or newer on PATH" >&2
+exit 1

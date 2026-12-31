@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>roz-muneem</title>
+<meta name="claude:search" content="A one-page visual overview of roz-muneem, a markdown and git system that keeps a project's context for engineers working with AI agents. One append-only day file feeds a generated plate, glossary, pages for people and things, and a timeline; a single roz command checks every line, and agent hooks load and save context. Shows the folder, the line, seven markers, typed names, facts and preferences, commands and skills. Resembles a bullet journal or a bookkeeping daybook adapted for agents.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#dff1f7);--soft:light-dark(#c9e6ef,#0d3443);--card:light-dark(#ffffff,#0a2c3a);--pink:#ff2e7e;--mute:light-dark(#3b5a66,#9cc3d0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;line-height:1.1;margin:0 0 .5em}
+h1{font-size:clamp(32px,7vw,52px);line-height:1.05}
+h2{font-size:clamp(24px,4.5vw,34px)}
+h3{font-size:18px;margin-top:1.2em}
+p{max-width:68ch;margin:.4em 0 .9em}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.alt{background:var(--soft)}
+.ink{background:#06222e;color:#dff1f7}
+.ink h2{color:#dff1f7}
+.lead{font-size:18px;color:var(--mute)}
+.scroll{overflow-x:auto;display:flex;gap:8px;padding:10px 0;margin:0}
+.scroll a{flex:none;color:var(--ink);text-decoration:none;border:1.5px solid currentColor;border-radius:999px;padding:8px 14px;font-size:14px;min-height:40px;display:inline-flex;align-items:center}
+.scroll a:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.hero{display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.hero{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:center}}
+figure{margin:0}
+figure svg{width:100%;height:auto;display:block;color:var(--ink)}
+figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px;overflow-wrap:anywhere}
+pre{overflow-x:auto;background:var(--card);padding:14px;border-radius:10px;margin:.6em 0 1em;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13.5px;line-height:1.6}
+.line{background:var(--card);border-radius:12px;padding:16px;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px;line-height:1.9;overflow-wrap:anywhere}
+.f{border-bottom:3px solid var(--pink);padding-bottom:1px}
+.parts{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:16px}
+.part{background:var(--card);border-radius:10px;padding:12px 14px}
+.part b{font-family:"Space Grotesk",sans-serif;display:block;margin-bottom:2px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.m{background:var(--card);border-radius:12px;padding:14px 16px}
+.m h3{margin:0 0 4px;font-size:20px}
+.m h3 span{font-size:13px;font-family:Inter,sans-serif;font-weight:600;color:var(--pink);margin-left:8px}
+.m p{margin:.2em 0 .5em;font-size:15px}
+.m code{display:block;background:var(--soft);padding:8px 10px;border-radius:8px;font-size:13px}
+.fold{margin-top:18px}
+.fold li{margin:.25em 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid color-mix(in srgb,currentColor 18%,transparent);vertical-align:top}
+th{font-family:"Space Grotesk",sans-serif}
+.steps{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.step{background:var(--card);border-radius:12px;padding:14px 16px;border-top:4px solid var(--pink)}
+.step b{font-family:"Space Grotesk",sans-serif;font-size:18px}
+.step small{color:var(--mute)}
+.life{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
+.chip{background:var(--card);border-radius:999px;padding:8px 14px;font-family:"JetBrains Mono",monospace;font-size:13.5px}
+.chip.hot{background:var(--pink);color:#fff}
+.arrow{color:var(--mute)}
+.rules li{margin:.45em 0;max-width:70ch}
+.q{counter-reset:q;list-style:none;padding:0;display:grid;gap:10px}
+.q li{counter-increment:q;background:#0a2c3a;border-radius:12px;padding:14px 16px 14px 56px;position:relative}
+.q li::before{content:counter(q);position:absolute;left:14px;top:12px;width:30px;height:30px;border-radius:50%;background:var(--pink);color:#fff;font:600 16px/30px "Space Grotesk",sans-serif;text-align:center}
+.q b{color:#fff}
+.q span{display:block;color:#9cc3d0;font-size:15px;margin-top:4px}
+.props{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.prop{background:var(--card);border-radius:12px;padding:14px 16px}
+.prop b{font-family:"Space Grotesk",sans-serif;font-size:22px;display:block}
+.prop.pick{outline:3px solid var(--pink)}
+.prop small{color:var(--pink);font-weight:600}
+.note{font-size:13px;color:var(--mute)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid color-mix(in srgb,currentColor 18%,transparent)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+
+
+<header class="band">
+<div class="wrap hero">
+<div>
+<h1>roz-muneem: write once in the day file, derive everything else.</h1>
+<p class="lead">Agents log one short line per thing that happened, through one command, <code>roz</code>, which refuses bad lines. The plate, the glossary, the pages of people and things, and the timeline are built from those lines. Hooks load the context when a session starts. Every file still reads fine by hand.</p>
+<nav class="scroll" aria-label="Sections">
+<a href="#folder">Folder</a><a href="#line">The line</a><a href="#markers">Markers</a><a href="#names">Names &amp; glossary</a><a href="#knowledge">Facts &amp; preferences</a><a href="#open">Open items</a><a href="#roz">roz command</a><a href="#agents">Agents</a><a href="#views">Views</a><a href="#rules">Rules</a>
+</nav>
+</div>
+<figure>
+<svg viewBox="0 0 360 500" role="img" aria-label="Sources go through roz log, checked against the glossary of names, into the day file; plate, pages and timeline are derived; hooks and views feed agents.">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+<g font-family="Inter,sans-serif" font-size="12" fill="currentColor">
+<g stroke="currentColor" stroke-width="1.5" fill="none">
+<rect x="8" y="8" width="62" height="30" rx="15"/><rect x="77" y="8" width="62" height="30" rx="15"/><rect x="146" y="8" width="70" height="30" rx="15"/><rect x="223" y="8" width="62" height="30" rx="15"/><rect x="292" y="8" width="60" height="30" rx="15"/>
+</g>
+<text x="39" y="27" text-anchor="middle">chats</text><text x="108" y="27" text-anchor="middle">mail</text><text x="181" y="27" text-anchor="middle">meetings</text><text x="254" y="27" text-anchor="middle">tickets</text><text x="322" y="27" text-anchor="middle">you</text>
+<g stroke="currentColor" stroke-width="1.5">
+<line x1="39" y1="38" x2="90" y2="84" marker-end="url(#ar)"/><line x1="108" y1="38" x2="112" y2="84" marker-end="url(#ar)"/><line x1="181" y1="38" x2="150" y2="84" marker-end="url(#ar)"/><line x1="254" y1="38" x2="190" y2="84" marker-end="url(#ar)"/><line x1="322" y1="38" x2="214" y2="84" marker-end="url(#ar)"/>
+</g>
+<rect x="8" y="88" width="222" height="62" rx="10" fill="none" stroke="currentColor" stroke-width="2"/>
+<text x="119" y="113" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="15" font-weight="600">roz log</text>
+<text x="119" y="134" text-anchor="middle">checks the line, refuses bad ones</text>
+<rect x="246" y="88" width="106" height="62" rx="10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="299" y="113" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="14" font-weight="600">glossary</text>
+<text x="299" y="134" text-anchor="middle">typed [[names]]</text>
+<line x1="246" y1="119" x2="234" y2="119" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+<line x1="119" y1="150" x2="119" y2="182" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="128" y="171">appends</text>
+<rect x="8" y="186" width="344" height="84" rx="12" fill="#ff2e7e"/>
+<text x="180" y="214" text-anchor="middle" fill="#fff" font-family="Space Grotesk,sans-serif" font-size="19" font-weight="600">day file</text>
+<text x="180" y="236" text-anchor="middle" fill="#fff" font-family="JetBrains Mono,monospace" font-size="11.5">timeline/2026-12/2026-12-31-thu.md</text>
+<text x="180" y="256" text-anchor="middle" fill="#fff">one claim per line · append-only</text>
+<g stroke="currentColor" stroke-width="1.5">
+<line x1="62" y1="270" x2="62" y2="318" marker-end="url(#ar)"/><line x1="180" y1="270" x2="180" y2="318" marker-end="url(#ar)"/><line x1="298" y1="270" x2="298" y2="318" marker-end="url(#ar)"/>
+</g>
+<text x="68" y="298">roz plate</text><text x="186" y="298">roz sync</text><text x="304" y="298">day-end</text>
+<g fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="322" width="108" height="58" rx="10"/><rect x="126" y="322" width="108" height="58" rx="10"/><rect x="244" y="322" width="108" height="58" rx="10"/></g>
+<text x="62" y="347" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="15" font-weight="600">plate</text><text x="62" y="366" text-anchor="middle" font-size="11">Now · Waiting · Later</text>
+<text x="180" y="347" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="15" font-weight="600">pages</text><text x="180" y="366" text-anchor="middle" font-size="11">team/ · things/</text>
+<text x="298" y="347" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="15" font-weight="600">timeline</text><text x="298" y="366" text-anchor="middle" font-size="11">bullets per day</text>
+<g stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3"><line x1="62" y1="380" x2="62" y2="416"/><line x1="180" y1="380" x2="180" y2="416"/><line x1="298" y1="380" x2="298" y2="416"/></g>
+<rect x="8" y="418" width="344" height="44" rx="22" fill="none" stroke="currentColor" stroke-width="2"/>
+<text x="180" y="445" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="15" font-weight="600">roz view → agents and you</text>
+<text x="180" y="488" text-anchor="middle" font-size="12">hooks: session start loads · stop nudges to log</text>
+</g>
+</svg>
+<figcaption>Only the day file is written. Pages hold the current state, the plate and glossary are generated, and hooks keep agents in sync without anyone remembering to.</figcaption>
+</figure>
+</div>
+</header>
+
+<section class="band alt" id="folder">
+<div class="wrap">
+<h2>A project is a plain folder</h2>
+<p>Open any file and it says what it is. Open the folder in Obsidian and links, backlinks and the graph work as they are.</p>
+<pre id="tree"></pre>
+<p class="note">The roz-muneem repo holds the <code>roz</code> tool, the four skills, the spec and a made-up example project. Your projects hold only their own data.</p>
+</div>
+</section>
+
+<section class="band" id="line">
+<div class="wrap">
+<h2>One line, five fields, one claim</h2>
+<p>The time is when it happened, and the file is the work day it happened in, so a chat that runs past midnight lands in the next day's file. A job on another continent's hours can move the day start in its settings.</p>
+<div class="line">- <span class="f">10:12</span> · <span class="f">owe!</span> · <span class="f">[[checkout-api]]</span> · <span class="f">#retry-fix [[Sam]] &gt; [[Priya]]: retry fix merged on:[[2027-01-02]]</span> · <span class="f">src: [[2026-12-30-sprint-planning]] 12:30</span></div>
+<div class="parts">
+<div class="part"><b>time</b>Stamped from the clock; earlier events take <code>--at</code>.</div>
+<div class="part"><b>marker</b>One of seven words. <code>!</code> = don't miss. <code>?</code> = a guess or an opinion.</div>
+<div class="part"><b>subject</b>One <code>[[name]]</code> the line is about, so "status of X" is one command.</div>
+<div class="part"><b>text</b>One claim; the whole line fits in 240 characters. More detail: sub-bullets, a heading lower in the day file, or a page in <code>notes/</code>.</div>
+<div class="part"><b>src</b>Required: channel and time, mail subject, meeting and minute, file, URL, <code>PR-482</code>, or <code>me</code>.</div>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="markers">
+<div class="wrap">
+<h2>Seven markers, nothing else</h2>
+<p>roz refuses any other word. Changing the list is a new version of the spec.</p>
+<div class="grid" id="mk"></div>
+<p class="note" style="margin-top:14px">Tie-break if two fit: done › decided › owe › todo › fact › did › said. A message that makes a promise is two lines: <code>said</code> + <code>owe</code>.</p>
+</div>
+</section>
+
+<section class="band" id="names">
+<div class="wrap">
+<h2>Only named things exist, and every name has a type</h2>
+<p>A <code>[[name]]</code> is a person in <code>team/</code>, a thing in <code>things/</code>, a meeting in <code>meetings/</code>, or a date. Each page says its <code>type</code>, a one-line <code>summary</code> and its <code>aliases</code>. <code>glossary.md</code> is generated from the pages: the one list of every name, grouped by type, which is also the project's glossary of terms.</p>
+<div class="life">
+<span class="chip">roz name add checkout-api --type service --summary "…"</span><span class="arrow">→</span>
+<span class="chip hot">things/checkout-api.md</span><span class="arrow">→</span>
+<span class="chip">glossary.md</span>
+</div>
+<p>A line that uses an unknown name is refused with the command that adds it. A misspelling of a known name or alias is refused with the right one. An alias in a line is rewritten to the real name. A rename rewrites every file and keeps the old name as an alias.</p>
+<h3>Types</h3>
+<table class="stack">
+<thead><tr><th>Type</th><th>For</th><th>Example</th></tr></thead>
+<tbody id="ty"></tbody>
+</table>
+<p class="note">A project adds its own types in roz.toml, for example <code>site</code> or <code>dataset</code>.</p>
+<h3>Naming</h3>
+<table class="stack">
+<thead><tr><th>Kind</th><th>Rule</th><th>Examples</th></tr></thead>
+<tbody id="nm"></tbody>
+</table>
+</div>
+</section>
+
+<section class="band alt" id="knowledge">
+<div class="wrap">
+<h2>Facts, opinions and preferences: one mechanism</h2>
+<p>Everything known about a person or thing sits on its page as <code>attr:: value</code>. A <code>fact</code> line in the day file is the only way in; <code>roz sync</code> puts it on the page with its date and source. A trailing <code>?</code> marks an opinion or guess.</p>
+<table class="stack">
+<thead><tr><th>Kind</th><th>Written as</th><th>Example</th></tr></thead>
+<tbody id="kn"></tbody>
+</table>
+<pre>team/Priya.md
+---
+type: person
+summary: product manager, checkout
+aliases: [Priya Shah]
+---
+
+# Priya
+
+- prefers:: a short written update before the Friday demo · from [[2026-12-31]] 15:00 · src: [[slack-priya]] 14:58</pre>
+<p>The owner's own page holds how the owner likes agents to work. It is loaded at every session start and changed only when the owner says so, never from a chat or a screen.</p>
+</div>
+</section>
+
+<section class="band" id="open">
+<div class="wrap">
+<h2>Open items carry a <code>#slug</code> until closed</h2>
+<div class="life">
+<span class="chip">owe / todo #slug</span><span class="arrow">→</span>
+<span class="chip">same #slug, new on:[[date]] and why</span><span class="arrow">→</span>
+<span class="chip hot">done #slug</span><span class="arrow">or</span>
+<span class="chip">done #slug dropped: why</span>
+</div>
+<table class="stack">
+<thead><tr><th>plate.md</th><th>What lands there (generated, never edited)</th></tr></thead>
+<tbody>
+<tr><td>Now</td><td>Yours, marked <code>!</code> or due within 2 days.</td></tr>
+<tr><td>Waiting</td><td>Owed to you, by people or by agents doing work you handed over.</td></tr>
+<tr><td>Later</td><td>The rest by date. A <code>todo</code> with no date is an idea.</td></tr>
+</tbody>
+</table>
+<p><code>on:</code> is the only date field: a due date, a planned call, or "look at this again in three weeks". Day end flags overdue items and more than 5 in Now, but never blocks logging.</p>
+</div>
+</section>
+
+<section class="band alt" id="roz">
+<div class="wrap">
+<h2>One command, <code>roz</code>, used by agents</h2>
+<p>Python, standard library only, installed once. People can run it too.</p>
+<table class="stack">
+<thead><tr><th>Command</th><th>Does</th></tr></thead>
+<tbody id="cm"></tbody>
+</table>
+</div>
+</section>
+
+<section class="band" id="agents">
+<div class="wrap">
+<h2>Hooks do the remembering; four skills do the thinking</h2>
+<div class="steps" id="hk"></div>
+<h3>Skills</h3>
+<div class="steps" id="st"></div>
+</div>
+</section>
+
+<section class="band alt" id="views">
+<div class="wrap">
+<h2>Every repeated question becomes one view</h2>
+<table class="stack">
+<thead><tr><th>View</th><th>Answers</th></tr></thead>
+<tbody id="vw"></tbody>
+</table>
+</div>
+</section>
+
+<section class="band" id="rules">
+<div class="wrap">
+<h2>Rules the tool enforces, so drift can't start</h2>
+<p>On the engagement this grew from, a naming habit fell from 45% of lines to none in two months because nothing checked it. So every rule here is checked by <code>roz</code>.</p>
+<ol class="rules" id="rl"></ol>
+</div>
+</section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const rows=(id,a)=>{$(id).innerHTML=a.map(r=>'<tr>'+r.map((c,i)=>`<td>${i===0?'<b>'+esc(c)+'</b>':esc(c)}</td>`).join('')+'</tr>').join('')};
+const cards=(id,a)=>{$(id).innerHTML=a.map(([t,b,d])=>`<div class="step"><b>${esc(t)}</b> <small>${esc(b)}</small><p>${esc(d)}</p></div>`).join('')};
+
+$('tree').textContent=`my-project/
+  roz.toml          owner, timezone, day start, extra types
+  CLAUDE.md         project brief + the roz block for agents
+  plate.md          generated: Now / Waiting / Later
+  glossary.md       generated: every name, by type
+  timeline/
+    timeline.md     a few bullets a day
+    2026-12/2026-12-31-thu.md   the log, append-only
+  team/
+    team.md         who's who, in prose
+    Priya.md        one page per person
+  things/checkout-api.md        one page per named thing
+  meetings/2026-12-30-sprint-planning.md
+  notes/            how-tos, gotchas, write-ups
+  sources/          transcripts, screenshots: raw, never edited`;
+
+const markers=[
+ ['did','event','Something happened, or we ran or checked something. Outcome after →.','- 14:40 · did · [[checkout-api]] · load test on [[staging]] → p99 410 ms at 2,000 rps · src: notes/load-test.md'],
+ ['said','message','Someone said or wrote something. Sender first, channel in src.','- 09:30 · said · [[checkout-api]] · [[Mei]] > [[Sam]]: rollback done, errors back to normal · src: [[slack-checkout-team]] 09:30'],
+ ['decided','decision','What, why, and what was rejected.','- 10:04 · decided · [[checkout-api]] · retries capped at 3 with jitter; rejected: unlimited retries · src: [[2026-12-30-sprint-planning]] 04:10'],
+ ['fact','state','attr:: value about the subject. Goes onto its page.','- 09:55 · fact · [[staging]] · db-version:: 15.4 · src: [[slack-checkout-team]] 09:50'],
+ ['owe','promise','Someone promised someone. #slug and a date. Also work handed to an agent.','- 16:20 · owe · [[staging]] · #staging-db-access [[Diego]] > [[Sam]]: read access on:[[2027-01-04]] · src: [[slack-checkout-team]] 16:20'],
+ ['todo','own task','Nobody waiting. No date means it is an idea.','- 10:15 · todo · [[slo]] · #slo-reviewer find out who reviews the SLO change · src: [[2026-12-30-sprint-planning]] 15:05'],
+ ['done','closes','Closes a #slug. A drop is a close with a reason.','- 12:31 · done · [[checkout-api]] · #retry-fix · src: PR-482']
+];
+$('mk').innerHTML=markers.map(([m,k,d,e])=>`<div class="m"><h3>${m}<span>${k}</span></h3><p>${esc(d)}</p><code>${esc(e)}</code></div>`).join('');
+
+rows('ty',[
+ ['person','someone you work with (team/)','[[Priya]]'],['org','a company, client, vendor','[[northwind]]'],['project','a piece of work with an end','[[q1-migration]]'],
+ ['repo','a code repository','[[web-app]]'],['service','something that runs','[[checkout-api]]'],['env','an environment','[[staging]]'],
+ ['machine','a computer or VM','[[build-box]]'],['channel','a chat, channel or DM','[[slack-checkout-team]]'],['doc','a document or runbook','[[runbook]]'],
+ ['meeting','one meeting note (meetings/)','[[2026-12-30-sprint-planning]]'],['term','a word or acronym worth defining','[[slo]]'],['topic','an area of work','[[observability]]']
+]);
+rows('nm',[
+ ['People','One word if unique, two on a clash, three if still clashing.','[[Priya]] · [[Alex Moreno]]'],
+ ['Channels','platform plus the title; untitled: the people in it.','[[slack-checkout-team]] · [[teams-priya-diego]]'],
+ ['Meetings','The meeting note file name.','[[2026-12-30-sprint-planning]]'],
+ ['Dates','Work dates link to the day file. Data dates stay plain.','[[2026-12-31]]'],
+ ['Everything else','Lowercase, words joined by -.','[[checkout-api]] · [[staging]]'],
+ ['Plain IDs, no page','PRs, tickets, incidents, runs: patterns set per project.','PR-482 · INC-17']
+]);
+rows('kn',[
+ ['Fact','attr:: value','db-version:: 15.4'],
+ ['Opinion or guess','attr:: value ?  (theirs: a said line)','ready-for-launch:: yes ?'],
+ ['Someone\'s preference','prefers:: on their page','prefers:: a written update before demos'],
+ ['Owner\'s preference','prefers:: on the owner\'s page, only when the owner says so','prefers:: drafts shortest first']
+]);
+rows('cm',[
+ ['roz init','make a folder a project: settings, folders, CLAUDE.md block'],
+ ['roz commit','commit the context files, nothing else'],
+ ['roz log "<line>"','check and add a line, or refuse with the reason (--at, --detail)'],
+ ['roz name add | alias | rename','keep the names and their types'],
+ ['roz view <what>','open, about, day, decisions'],
+ ['roz sync','newest fact lines onto pages'],
+ ['roz plate · roz glossary','rebuild the generated files'],
+ ['roz check','check every file: grammar, names, secrets, generated files untouched'],
+ ['roz day start | end','the mechanical part of the rituals: checks, plate, commit, summary'],
+ ['roz hook …','what agent hooks call']
+]);
+cards('hk',[
+ ['Session start','hook','Prints today\'s lines, Now, and the owner\'s preferences into the session.'],
+ ['Stop','hook','If a session has worked 45 minutes without logging, asks the agent to log before it stops.'],
+ ['Before compaction','hook','Reminds the agent to log what is not in the day file yet.']
+]);
+cards('st',[
+ ['/day-start','≤ 5 min','Due and overdue, a quick call on each plate item, what came in since yesterday, the list for today.'],
+ ['/day-end','≤ 10 min','Missing lines, sync, timeline bullets, commit, flags, a short summary.'],
+ ['/sync','on demand','Fact lines onto pages; contradictions named to the owner.'],
+ ['/weekly-review','≤ 30 min','Done vs owed, stale facts, next week\'s top outcomes, one change to how we work.']
+]);
+rows('vw',[
+ ['open [name]','What is on my plate? What do we owe Priya?'],
+ ['about <name>','What is the status of checkout-api, and its current facts?'],
+ ['about <person>','Everything that mentions someone.'],
+ ['decisions [since]','What did we decide, and why?'],
+ ['day [date]','One day in order.']
+]);
+$('rl').innerHTML=['Only the seven markers.','Every [[name]] has a page and a type; unknown and misspelt names are refused.','src on every line.','Time is when it happened; the file is that work day.','One claim; the line fits in 240 characters.','owe and todo carry a unique #slug; done names an open one.','No passwords or keys.','Generated files are never edited by hand.','roz never pushes.','Not logged: tool failures, git bookkeeping, "nothing new", clicks, ticket state the tracker already has.'].map(r=>`<li>${esc(r)}</li>`).join('');
+
+}
+</script>
+</body>
+</html>

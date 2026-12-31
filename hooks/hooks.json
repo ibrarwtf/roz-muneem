@@ -1,0 +1,8 @@
+{
+  "description": "roz-muneem: load the project context at session start, commit and remind before compaction, nudge to log before stopping. Silent outside roz projects.",
+  "hooks": {
+    "SessionStart": [{ "hooks": [{ "type": "command", "command": "\"${CLAUDE_PLUGIN_ROOT}/bin/roz\" hook session-start", "timeout": 30 }] }],
+    "PreCompact":   [{ "hooks": [{ "type": "command", "command": "\"${CLAUDE_PLUGIN_ROOT}/bin/roz\" hook pre-compact", "timeout": 30 }] }],
+    "Stop":         [{ "hooks": [{ "type": "command", "command": "\"${CLAUDE_PLUGIN_ROOT}/bin/roz\" hook stop", "timeout": 30 }] }]
+  }
+}
