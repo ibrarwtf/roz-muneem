@@ -3,6 +3,8 @@
 All notable changes. Versions follow [semantic versioning](https://semver.org); the project schema number in `roz.toml` changes only with an upgrade path.
 
 ## [Unreleased]
+- README: diagrams of the flow, a day line and a day; how to connect your tools and adapt the skills.
+- `roz init` adds a Sources section to CLAUDE.md; day-start reads it.
 
 ## [0.1.0] - 2026-12-31
 - Spec v0.1 (schema 1): day files, the line, seven markers, names with types, pages with `attr:: value` facts, open items with `#slug`, generated plate and glossary.

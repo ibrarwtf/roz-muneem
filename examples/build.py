@@ -30,7 +30,11 @@ roz("init", "--owner", "Sam", "--timezone", "Europe/Berlin")
 (DEST / "CLAUDE.md").write_text((DEST / "CLAUDE.md").read_text(encoding="utf-8").replace(
     "# Project\n\nWhat this project is, in a few lines.",
     "# Northwind checkout\n\nSam is a backend engineer on the checkout team at Northwind (a made-up company). "
-    "This repo keeps the context of that work."), encoding="utf-8")
+    "This repo keeps the context of that work.").replace(
+    "Where lines come from, for /day-start to read: chat channels, the ticket project, "
+    "mail labels, calendar, meeting notes. One per line.",
+    "- Slack: #checkout-team, DMs with Priya\n- Jira: project CHK\n- GitHub: northwind/checkout-api pull requests\n"
+    "- Calendar: sprint planning (Mondays), demo (Fridays)"), encoding="utf-8")
 (DEST / "team" / "team.md").write_text(
     "# Team\n\nCheckout team at Northwind (made-up). [[Priya]] runs product, [[Diego]] leads engineering, "
     "[[Sam]] owns the payment API. Planning on Mondays, demo on Fridays, everything else async in "

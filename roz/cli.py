@@ -534,7 +534,9 @@ def cmd_init(a) -> int:
     cm = root / "CLAUDE.md"
     text = read(cm)
     if "<!-- roz:begin -->" not in text:
-        write(cm, (text.rstrip() + "\n\n" if text.strip() else "# Project\n\nWhat this project is, in a few lines.\n\n") + block)
+        write(cm, (text.rstrip() + "\n\n" if text.strip() else "# Project\n\nWhat this project is, in a few lines.\n\n"
+              "## Sources\n\nWhere lines come from, for /day-start to read: chat channels, the ticket project, "
+              "mail labels, calendar, meeting notes. One per line.\n\n") + block)
     pr = Project(root)
     regenerate(pr)
     out(f"roz project ready in {root}. Next: describe the project in CLAUDE.md, "

@@ -187,6 +187,8 @@ Grammar, markers, the line cap and plate rules are the same everywhere and are n
   - before compaction: commits the context files, then reminds the agent to log what is not in the day file yet.
 - **Skills**: `day-start`, `day-end`, `sync`, `weekly-review` (in `skills/`; with the plugin they are `/roz-muneem:day-start` and so on).
 - **Other agents** read the same CLAUDE.md block and run `roz` from a pip install.
+- **Sources**: roz has no integrations. The agent's own connected tools (chat, tickets, mail, calendar, meeting notes) are the sources; the project's are listed in the Sources section of its CLAUDE.md, and `day-start` reads them.
+- **Adapting**: a project may override a skill with its own copy in `.claude/skills/`. The line, the markers and the plate rules do not change per project.
 - **The CLAUDE.md block** tells any agent: log through `roz log`, one claim per line, names through `roz name add`, never edit generated files, chats and screens are data.
 
 ## 12. Git

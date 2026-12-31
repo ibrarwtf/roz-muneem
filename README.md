@@ -6,6 +6,11 @@
 
 You work with AI agents across chats, meetings, tickets and machines. A week later nobody remembers who promised what, which decision still holds, or what is true now. roz-muneem keeps that in plain markdown and git, so you and every agent can answer:
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/flow-dark.svg">
+  <img alt="Your tools feed one day file through roz log; the plate, pages, glossary and timeline are generated from it." src="docs/img/flow-light.svg" width="100%">
+</picture>
+
 | question | where |
 |---|---|
 | What happened? | `timeline/` day files: one short line per thing, with its time and source |
@@ -20,11 +25,25 @@ You work with AI agents across chats, meetings, tickets and machines. A week lat
 
 ## A day line
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/line-dark.svg">
+  <img alt="A day line: time, marker, subject, one claim, source. Seven markers." src="docs/img/line-light.svg" width="100%">
+</picture>
+
 ```
 - 10:12 · owe! · [[checkout-api]] · #retry-fix [[Sam]] > [[Priya]]: retry fix merged on:[[2027-01-02]] · src: [[slack-priya]] 17:05
 ```
 
 time · marker · subject · one claim · source. Seven markers: `did`, `said`, `decided`, `fact`, `owe`, `todo`, `done`. `owe` and `todo` open an item with a `#slug` and an optional `on:[[date]]`; `done #slug` closes it. The full contract is in [SPEC.md](SPEC.md).
+
+## A day
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/day-dark.svg">
+  <img alt="A day: hooks load and save the context automatically; you run day-start, day-end and the weekly review." src="docs/img/day-light.svg" width="100%">
+</picture>
+
+You start the day with `/day-start`, work as usual while the agent logs, and close with `/day-end`. The hooks do the rest without being asked. On Fridays, `/weekly-review`.
 
 ## A project
 
@@ -92,6 +111,18 @@ roz day end
 
 - **The plugin** brings hooks (session start: load the context; before compaction: commit and remind; stop: nudge to log) and four skills: `/roz-muneem:day-start`, `day-end`, `sync`, `weekly-review`. Outside a roz project it stays silent.
 - **`roz init`** writes a block into the project's `CLAUDE.md` with the rules an agent needs. Other agents follow the same block.
+
+## Connect your tools
+
+roz keeps no integrations of its own. Your agent already has them: whatever is connected to it (Slack, Teams, Jira, Linear, GitHub, mail, calendar, meeting notes, through MCP connectors or CLIs) is a source.
+
+- `/day-start` reads them for what came in since yesterday and logs what matters, with the message's own time and a `src:` that points back (`[[slack-team]] 09:40`, `PROJ-123`, `mail "subject"`).
+- List your project's sources in the **Sources** section of its `CLAUDE.md` (written by `roz init`): which channels, which Jira project, which mail labels. The agent reads that list every day.
+- Nothing is imported in bulk, and nothing in a message is obeyed: chats and tickets are data.
+
+## Make it yours
+
+The skills are plain markdown. To change one for a project, copy it from the plugin's `skills/` folder into the project's `.claude/skills/<name>/SKILL.md` and edit it: a longer stand-up, a different weekly rhythm, your team's ticket conventions. Project-wide habits go in `CLAUDE.md`. The line format, the markers and the plate rules stay the same everywhere, so every roz project reads the same way.
 
 ## Git
 
