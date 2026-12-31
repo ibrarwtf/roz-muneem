@@ -1,6 +1,6 @@
 # roz-muneem
 
-**Now that agents can build anything, knowing what to build is the new job.**
+**Now that agents can do anything, knowing what to do is the new job.**
 
 roz-muneem is a plain-text system designed to help you do that.
 

@@ -2,7 +2,7 @@
   "name": "roz-muneem",
   "displayName": "roz-muneem",
   "version": "0.1.0",
-  "description": "Now that agents can build anything, knowing what to build is the new job. A plain-text system designed to help you do that. The roz command, session hooks and four skills: day-start, day-end, sync, weekly-review.",
+  "description": "Now that agents can do anything, knowing what to do is the new job. A plain-text system designed to help you do that. The roz command, session hooks and four skills: day-start, day-end, sync, weekly-review.",
   "author": {
     "name": "ibrarwtf",
     "url": "https://github.com/ibrarwtf"

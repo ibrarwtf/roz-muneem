@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "roz-muneem"
 version = "0.1.0"
-description = "Now that agents can build anything, knowing what to build is the new job. A plain-text system designed to help you do that."
+description = "Now that agents can do anything, knowing what to do is the new job. A plain-text system designed to help you do that."
 readme = "README.md"
 license = {text = "MIT"}
 requires-python = ">=3.11"
