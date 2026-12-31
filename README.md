@@ -1,8 +1,8 @@
 # roz-muneem
 
-**Now that agents can build anything, knowing what to build is the job.**
+**Now that agents can build anything, knowing what to build is the new job.**
 
-roz-muneem is the clerk's daybook for you and your agents: what happened, what's owed, what's next.
+roz-muneem is a plain-text system designed to help you do that.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/flow-dark.svg">
