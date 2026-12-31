@@ -1,12 +1,15 @@
 {
   "name": "roz-muneem",
-  "description": "roz-muneem: day-file context keeping for agents",
-  "owner": { "name": "ibrarwtf", "url": "https://github.com/ibrarwtf" },
+  "description": "Now that agents can build anything, knowing what to build is the job. A clerk's daybook for you and your agents, in plain markdown.",
+  "owner": {
+    "name": "ibrarwtf",
+    "url": "https://github.com/ibrarwtf"
+  },
   "plugins": [
     {
       "name": "roz-muneem",
       "source": "./",
-      "description": "The roz command, session hooks and four skills: day-start, day-end, sync, weekly-review."
+      "description": "Now that agents can build anything, knowing what to build is the job. The roz command, session hooks and four skills: day-start, day-end, sync, weekly-review."
     }
   ]
 }

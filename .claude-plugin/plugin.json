@@ -2,10 +2,20 @@
   "name": "roz-muneem",
   "displayName": "roz-muneem",
   "version": "0.1.0",
-  "description": "Keep a project's context in one day file: what happened, what needs doing and when, what is true now. Adds the roz command, session hooks and the day-start, day-end, sync and weekly-review skills.",
-  "author": { "name": "ibrarwtf", "url": "https://github.com/ibrarwtf" },
+  "description": "Now that agents can build anything, knowing what to build is the job. A clerk's daybook for you and your agents: the roz command, session hooks and the day-start, day-end, sync and weekly-review skills.",
+  "author": {
+    "name": "ibrarwtf",
+    "url": "https://github.com/ibrarwtf"
+  },
   "homepage": "https://github.com/ibrarwtf/roz-muneem",
   "repository": "https://github.com/ibrarwtf/roz-muneem",
   "license": "MIT",
-  "keywords": ["context", "journal", "tasks", "bullet-journal", "markdown", "agents"]
+  "keywords": [
+    "context",
+    "journal",
+    "tasks",
+    "bullet-journal",
+    "markdown",
+    "agents"
+  ]
 }
